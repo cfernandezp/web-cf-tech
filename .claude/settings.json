@@ -1,0 +1,36 @@
+{
+  "commands": {
+    "implementar": {
+      "description": "Comando para coordinar la implementación de Historias de Usuario desde perspectiva de negocio-medias-expert",
+      "file": "implementar.md",
+      "enabled": true
+    }
+  },
+  "agents": {
+    "default_agent": "workflow-architect-expert",
+    "available_agents": [
+      "workflow-architect-expert",
+      "negocio-medias-expert",
+      "supabase-expert",
+      "flutter-expert",
+      "ux-ui-expert",
+      "qa-testing-expert",
+      "po-user-stories-template",
+      "web-architect-expert"
+    ]
+  },
+  "project": {
+    "name": "Sistema Venta Medias",
+    "type": "flutter-web-supabase",
+    "platform": "web",
+    "target": "web_application",
+    "documentation_path": "docs/",
+    "central_docs": "SISTEMA_DOCUMENTACION.md"
+  },
+  "permissions": {
+    "allow": ["*"],
+    "deny": [],
+    "ask": [],
+    "defaultMode": "bypassPermissions"
+  }
+}

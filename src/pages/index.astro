@@ -1,0 +1,23 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Producto from '../components/Producto.astro';
+import Servicios from '../components/Servicios.astro';
+import SobreMi from '../components/SobreMi.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+import '../styles/global.css';
+---
+
+<Layout>
+  <Navbar />
+  <main>
+    <Hero />
+    <Producto />
+    <Servicios />
+    <SobreMi />
+    <Contacto />
+  </main>
+  <Footer />
+</Layout>
