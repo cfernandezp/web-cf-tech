@@ -1,73 +1,27 @@
 ---
-const stats = [
-  { value: 'Flutter Web', label: 'Framework principal' },
-  { value: 'Supabase', label: 'Backend & DB' },
-  { value: 'Dart', label: 'Lenguaje core' },
-  { value: 'Peru', label: 'Base de operaciones' },
-];
-
-const techStack = [
-  { category: 'Frontend', techs: ['Flutter Web', 'Dart', 'Astro', 'Tailwind CSS'] },
-  { category: 'Backend', techs: ['Supabase', 'PostgreSQL', 'Edge Functions', 'REST APIs'] },
-  { category: 'Herramientas', techs: ['Git', 'VS Code', 'Vercel', 'Figma'] },
+const stack = [
+  { c: 'Frontend', items: ['Flutter Web', 'Dart', 'Astro', 'Tailwind CSS'] },
+  { c: 'Backend', items: ['Supabase', 'PostgreSQL', 'Edge Functions', 'REST APIs'] },
+  { c: 'Herramientas', items: ['Git', 'VS Code', 'Vercel', 'Figma'] },
 ];
 ---
 
-<section id="sobre-mi" class="py-20 lg:py-28">
-  <div class="section-container">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-      <!-- Info -->
-      <div>
-        <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Sobre Mi</span>
-        <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-6">
-          Cristian <span class="gradient-text">Fernandez</span>
-        </h2>
-        <div class="space-y-4 text-gray-400 leading-relaxed">
-          <p>
-            Soy desarrollador de software independiente con base en Peru.
-            Me especializo en crear sistemas de gestion y aplicaciones web
-            usando Flutter y Supabase.
-          </p>
-          <p>
-            Actualmente desarrollo y mantengo un sistema SaaS de gestion de ventas
-            para negocios de medias, que incluye inventario, POS, facturacion electronica,
-            y gestion multi-tienda.
-          </p>
-          <p>
-            Trabajo como persona natural con RUC, ofreciendo soluciones directas
-            y personalizadas sin intermediarios.
-          </p>
-        </div>
-
-        <!-- Stats -->
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8">
-          {stats.map((s) => (
-            <div class="text-center p-3 rounded-lg bg-navy-400/30 border border-navy-300/10">
-              <div class="text-emerald-400 font-bold text-sm">{s.value}</div>
-              <div class="text-gray-500 text-xs mt-1">{s.label}</div>
-            </div>
-          ))}
-        </div>
-      </div>
-
-      <!-- Tech stack -->
-      <div class="space-y-6">
-        {techStack.map((group) => (
-          <div class="card">
-            <h3 class="text-white font-semibold mb-3 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-              {group.category}
-            </h3>
-            <div class="flex flex-wrap gap-2">
-              {group.techs.map((tech) => (
-                <span class="px-3 py-1.5 text-sm rounded-md bg-navy-500 text-gray-300 border border-navy-300/10">
-                  {tech}
-                </span>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
+<section id="sobre-mi" class="max-w-6xl mx-auto px-6 py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center scroll-mt-24">
+  <div>
+    <span class="accent text-sm font-semibold tracking-wider uppercase">Sobre mí</span>
+    <h2 class="txt-strong text-3xl sm:text-4xl font-bold mt-3 mb-6">Cristian Fernández</h2>
+    <div class="txt-muted space-y-4 leading-relaxed">
+      <p>Soy desarrollador de software independiente con base en Perú. Me especializo en crear sistemas de gestión y aplicaciones web usando Flutter y Supabase.</p>
+      <p>Actualmente desarrollo y mantengo un SaaS de gestión de ventas para negocios de medias: inventario, POS, facturación electrónica y gestión multi-tienda.</p>
+      <p>Trabajo como persona natural con RUC, ofreciendo soluciones directas y personalizadas sin intermediarios.</p>
     </div>
+  </div>
+  <div class="space-y-4">
+    {stack.map((g) => (
+      <div class="th-card rounded-2xl backdrop-blur p-5">
+        <h3 class="txt-strong font-semibold mb-3 flex items-center gap-2"><span class="accent-dot w-2 h-2 rounded-full"></span>{g.c}</h3>
+        <div class="flex flex-wrap gap-2">{g.items.map((t) => <span class="chip px-3 py-1.5 text-sm rounded-lg">{t}</span>)}</div>
+      </div>
+    ))}
   </div>
 </section>

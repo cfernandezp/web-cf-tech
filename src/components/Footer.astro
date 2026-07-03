@@ -2,16 +2,12 @@
 const year = new Date().getFullYear();
 ---
 
-<footer class="py-8 border-t border-navy-300/10">
-  <div class="section-container">
-    <div class="flex flex-col sm:flex-row items-center justify-between gap-4">
-      <div class="flex items-center gap-2">
-        <img src="/logo.svg" alt="CF-Tech" class="h-8 w-8 rounded-lg" />
-        <span class="text-lg font-bold text-white">CF<span class="text-emerald-500">-Tech</span></span>
-      </div>
-      <p class="text-gray-500 text-sm">
-        &copy; {year} CF-Tech | Cristian Fernandez. Todos los derechos reservados.
-      </p>
+<footer class="th-border border-t py-8">
+  <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm txt-muted">
+    <div class="flex items-center gap-2 txt-strong font-bold">
+      <span class="grad-fill w-7 h-7 rounded-lg flex items-center justify-center text-[10px] text-black font-black">CF</span>
+      CF-Tech
     </div>
+    <span>© {year} CF-Tech · Cristian Fernández. Todos los derechos reservados.</span>
   </div>
 </footer>

@@ -1,0 +1,265 @@
+---
+import MockupLayout from '../../layouts/MockupLayout.astro';
+
+const whatsappUrl = 'https://wa.me/51939079213?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20sus%20servicios';
+
+const nav = ['Producto', 'Servicios', 'Sobre mí', 'Contacto'];
+
+const productFeatures = [
+  { t: 'Inventario', d: 'Stock por tallas, colores y modelos en tiempo real.' },
+  { t: 'Punto de Venta', d: 'POS rápido optimizado para ventas presenciales.' },
+  { t: 'Boletas SUNAT', d: 'Comprobantes electrónicos integrados.' },
+  { t: 'Reportes', d: 'Dashboard con métricas de ventas y rendimiento.' },
+  { t: 'Multi-Rol', d: 'Permisos por administrador, vendedor y almacenero.' },
+  { t: 'Multi-Tienda', d: 'Varias sucursales desde un solo panel.' },
+];
+
+const services = [
+  {
+    t: 'Sistemas de Gestión',
+    d: 'Plataformas web completas para inventario, ventas y facturación, adaptadas a la regulación peruana.',
+    tags: ['Flutter Web', 'Supabase', 'SaaS'],
+  },
+  {
+    t: 'Desarrollo Web a Medida',
+    d: 'Desde landing pages hasta aplicaciones web progresivas con funcionalidad avanzada.',
+    tags: ['Astro', 'Tailwind', 'SEO'],
+  },
+  {
+    t: 'APIs y Backend',
+    d: 'APIs REST, integraciones externas, bases de datos y funciones serverless.',
+    tags: ['PostgreSQL', 'Edge Functions', 'REST'],
+  },
+];
+
+const techStack = [
+  { c: 'Frontend', items: ['Flutter Web', 'Dart', 'Astro', 'Tailwind'] },
+  { c: 'Backend', items: ['Supabase', 'PostgreSQL', 'Edge Functions'] },
+  { c: 'Tooling', items: ['Git', 'Vercel', 'Figma'] },
+];
+---
+
+<MockupLayout title="V1 — Modernización | CF-Tech">
+  <div class="relative overflow-hidden bg-navy-500">
+    <!-- ==================== FONDO GLOBAL ==================== -->
+    <div class="pointer-events-none fixed inset-0 z-0">
+      <!-- malla de gradiente -->
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[900px] rounded-full bg-emerald-500/10 blur-[140px]"></div>
+      <div class="absolute top-[60%] -left-40 w-[600px] h-[600px] rounded-full bg-emerald-400/5 blur-[120px]"></div>
+      <!-- grid sutil -->
+      <div class="absolute inset-0 opacity-[0.15]" style="background-image:linear-gradient(rgba(148,163,184,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.08) 1px,transparent 1px);background-size:64px 64px;mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 40%,transparent 100%)"></div>
+    </div>
+
+    <!-- ==================== NAVBAR ==================== -->
+    <nav class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-5xl">
+      <div class="flex items-center justify-between px-5 py-3 rounded-2xl bg-navy-600/60 backdrop-blur-xl border border-navy-300/10 shadow-lg shadow-black/20">
+        <a href="#" class="flex items-center gap-2">
+          <img src="/logo.svg" alt="CF-Tech" class="h-8 w-8 rounded-lg" />
+          <span class="text-lg font-bold text-white">CF<span class="text-emerald-500">-Tech</span></span>
+        </a>
+        <div class="hidden md:flex items-center gap-1">
+          {nav.map((l) => (
+            <a href="#" class="px-3 py-2 text-sm text-gray-400 hover:text-white rounded-lg hover:bg-navy-400/40 transition-colors">{l}</a>
+          ))}
+        </div>
+        <a href={whatsappUrl} class="hidden sm:inline-flex items-center gap-2 px-4 py-2 text-sm font-semibold rounded-lg bg-emerald-500 text-white hover:bg-emerald-400 transition-colors">
+          Hablemos
+        </a>
+      </div>
+    </nav>
+
+    <!-- ==================== HERO ==================== -->
+    <section class="relative z-10 min-h-screen flex items-center pt-28 pb-16">
+      <div class="section-container">
+        <div class="max-w-4xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-sm mb-8">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+            </span>
+            Disponible para nuevos proyectos
+          </div>
+
+          <h1 class="text-5xl sm:text-6xl lg:text-7xl font-extrabold text-white tracking-tight leading-[1.05] mb-6">
+            Software a medida<br />
+            que <span class="gradient-text">impulsa</span> tu negocio.
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-400 max-w-2xl leading-relaxed mb-10">
+            Soy <span class="text-gray-200 font-medium">Cristian Fernández</span>, desarrollador
+            independiente en Perú. Construyo sistemas de gestión y aplicaciones web
+            con Flutter y Supabase, enfocados en resultados reales.
+          </p>
+
+          <div class="flex flex-wrap gap-4 mb-14">
+            <a href={whatsappUrl} class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-emerald-500 text-white font-semibold hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/30 transition-all">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+              Contactar por WhatsApp
+            </a>
+            <a href="#" class="inline-flex items-center gap-2 px-7 py-3.5 rounded-xl border border-navy-300/20 text-gray-200 font-semibold hover:border-emerald-500/40 hover:text-white transition-all">
+              Ver producto destacado
+            </a>
+          </div>
+
+          <!-- marquee de stack -->
+          <div class="flex items-center gap-3 flex-wrap">
+            <span class="text-xs text-gray-500 uppercase tracking-wider mr-2">Stack</span>
+            {['Flutter Web', 'Dart', 'Supabase', 'Astro', 'Tailwind CSS', 'PostgreSQL'].map((t) => (
+              <span class="px-3 py-1.5 text-sm rounded-lg bg-navy-400/40 text-gray-300 border border-navy-300/10">{t}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PRODUCTO (BENTO) ==================== -->
+    <section class="relative z-10 py-24">
+      <div class="section-container">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Producto destacado</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">
+            Sistema de gestión para <span class="gradient-text">negocios de medias</span>
+          </h2>
+          <p class="text-gray-400 text-lg">Plataforma SaaS completa. Inventario, POS, facturación y más — hecho con Flutter Web y Supabase.</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <!-- Preview grande -->
+          <div class="lg:col-span-2 lg:row-span-2 rounded-3xl border border-navy-300/10 bg-gradient-to-br from-navy-400/40 to-navy-600/40 p-8 flex flex-col justify-between min-h-[340px] overflow-hidden relative group">
+            <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-3xl group-hover:bg-emerald-500/20 transition-all"></div>
+            <div class="relative">
+              <span class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">SaaS en producción</span>
+              <h3 class="text-2xl font-bold text-white mt-4">Un panel para toda la operación</h3>
+              <p class="text-gray-400 mt-2 max-w-md">Controla ventas, stock y sucursales en tiempo real desde cualquier navegador.</p>
+            </div>
+            <div class="relative mt-8 grid grid-cols-3 gap-3">
+              {[['+40%', 'Velocidad de venta'], ['24/7', 'Disponibilidad'], ['0', 'Instalaciones']].map(([v, l]) => (
+                <div class="rounded-xl bg-navy-600/50 border border-navy-300/10 p-3">
+                  <div class="text-emerald-400 font-bold text-lg">{v}</div>
+                  <div class="text-gray-500 text-xs mt-0.5">{l}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <!-- Features compactos -->
+          {productFeatures.slice(0, 2).map((f) => (
+            <div class="rounded-3xl border border-navy-300/10 bg-navy-400/30 p-6 hover:border-emerald-500/30 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              </div>
+              <h4 class="text-white font-semibold">{f.t}</h4>
+              <p class="text-gray-400 text-sm mt-1">{f.d}</p>
+            </div>
+          ))}
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-4">
+          {productFeatures.slice(2).map((f) => (
+            <div class="rounded-3xl border border-navy-300/10 bg-navy-400/30 p-6 hover:border-emerald-500/30 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500/10 flex items-center justify-center mb-3">
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+              </div>
+              <h4 class="text-white font-semibold">{f.t}</h4>
+              <p class="text-gray-400 text-sm mt-1">{f.d}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SERVICIOS ==================== -->
+    <section class="relative z-10 py-24">
+      <div class="section-container">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Servicios</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">
+            Lo que puedo hacer por <span class="gradient-text">tu negocio</span>
+          </h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {services.map((s) => (
+            <div class="group relative rounded-3xl border border-navy-300/10 bg-navy-400/30 p-7 hover:border-emerald-500/40 hover:-translate-y-1 transition-all duration-300">
+              <div class="absolute inset-0 rounded-3xl bg-gradient-to-b from-emerald-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div class="relative">
+                <div class="w-12 h-12 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center mb-5">
+                  <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                </div>
+                <h3 class="text-xl font-semibold text-white mb-2">{s.t}</h3>
+                <p class="text-gray-400 text-sm leading-relaxed mb-5">{s.d}</p>
+                <div class="flex flex-wrap gap-2">
+                  {s.tags.map((tag) => (
+                    <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SOBRE MÍ ==================== -->
+    <section class="relative z-10 py-24">
+      <div class="section-container grid grid-cols-1 lg:grid-cols-2 gap-14 items-center">
+        <div>
+          <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Sobre mí</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-6">
+            Cristian <span class="gradient-text">Fernández</span>
+          </h2>
+          <div class="space-y-4 text-gray-400 leading-relaxed">
+            <p>Desarrollador de software independiente con base en Perú, especializado en sistemas de gestión y aplicaciones web con Flutter y Supabase.</p>
+            <p>Desarrollo y mantengo un SaaS de gestión de ventas para negocios de medias: inventario, POS, facturación electrónica y multi-tienda.</p>
+            <p>Trabajo como persona natural con RUC — soluciones directas y personalizadas, sin intermediarios.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          {techStack.map((g) => (
+            <div class="rounded-2xl border border-navy-300/10 bg-navy-400/30 p-5">
+              <h3 class="text-white font-semibold mb-3 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>{g.c}
+              </h3>
+              <div class="flex flex-wrap gap-2">
+                {g.items.map((t) => (
+                  <span class="px-3 py-1.5 text-sm rounded-lg bg-navy-600/60 text-gray-300 border border-navy-300/10">{t}</span>
+                ))}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section class="relative z-10 py-24">
+      <div class="section-container">
+        <div class="relative rounded-3xl border border-emerald-500/20 bg-gradient-to-br from-navy-400/50 to-navy-600/60 p-10 sm:p-16 text-center overflow-hidden">
+          <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-500/10 blur-3xl rounded-full"></div>
+          <div class="relative max-w-xl mx-auto">
+            <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Contacto</span>
+            <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">
+              Hablemos de tu <span class="gradient-text">proyecto</span>
+            </h2>
+            <p class="text-gray-400 text-lg mb-8">Cuéntame qué necesitas y te respondo en menos de 24 horas. WhatsApp es el canal más rápido.</p>
+            <a href={whatsappUrl} class="inline-flex items-center gap-2 px-8 py-4 rounded-xl bg-emerald-500 text-white font-semibold text-lg hover:bg-emerald-400 hover:shadow-lg hover:shadow-emerald-500/30 transition-all">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/></svg>
+              Escríbeme por WhatsApp
+            </a>
+            <p class="text-gray-500 text-sm mt-5">o al correo <a href="mailto:info@cftech.dev" class="text-emerald-400 hover:underline">info@cftech.dev</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="relative z-10 py-10 border-t border-navy-300/10">
+      <div class="section-container flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+          <img src="/logo.svg" alt="CF-Tech" class="h-8 w-8 rounded-lg" />
+          <span class="text-lg font-bold text-white">CF<span class="text-emerald-500">-Tech</span></span>
+        </div>
+        <p class="text-gray-500 text-sm">&copy; 2026 CF-Tech · Cristian Fernández. Todos los derechos reservados.</p>
+      </div>
+    </footer>
+  </div>
+</MockupLayout>

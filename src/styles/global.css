@@ -4,19 +4,7 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  html {
-    scroll-behavior: smooth;
-  }
-
-  body {
-    @apply bg-navy-500 text-gray-300 font-sans;
-  }
-
-  .light body {
-    @apply bg-white text-gray-800;
-  }
-}
+/* El fondo, color y tipografía del body los define el sistema de temas en Layout.astro */
 
 @layer components {
   .section-container {

@@ -1,0 +1,359 @@
+---
+import MockupLayout from '../../layouts/MockupLayout.astro';
+
+const waGeneral = 'https://wa.me/51939079213?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20sus%20servicios';
+const waProducto = 'https://wa.me/51939079213?text=Hola%2C%20quiero%20informaci%C3%B3n%20sobre%20el%20sistema%20de%20gesti%C3%B3n%20de%20medias';
+const email = 'info@cftech.dev';
+
+const nav = [
+  { l: 'Producto', h: '#producto' },
+  { l: 'Servicios', h: '#servicios' },
+  { l: 'Sobre mí', h: '#sobre-mi' },
+  { l: 'Contacto', h: '#contacto' },
+];
+const themes = [
+  { id: 'aurora-dark', name: 'Aurora', sw: 'linear-gradient(90deg,#67e8f9,#c4b5fd,#f9a8d4)' },
+  { id: 'aurora-light', name: 'Aurora claro', sw: 'linear-gradient(90deg,#06b6d4,#8b5cf6)' },
+  { id: 'emerald', name: 'Emerald', sw: 'linear-gradient(90deg,#6ee7b7,#10b981)' },
+  { id: 'sunset', name: 'Sunset', sw: 'linear-gradient(90deg,#fdba74,#fb7185)' },
+  { id: 'ocean', name: 'Ocean', sw: 'linear-gradient(90deg,#7dd3fc,#22d3ee)' },
+];
+const features = [
+  { t: 'Inventario', d: 'Stock por tallas, colores y modelos en tiempo real.' },
+  { t: 'Punto de Venta', d: 'POS rápido optimizado para ventas presenciales.' },
+  { t: 'Boletas SUNAT', d: 'Comprobantes electrónicos integrados con SUNAT.' },
+  { t: 'Reportes', d: 'Dashboard con métricas de ventas y rendimiento.' },
+  { t: 'Multi-Rol', d: 'Permisos por administrador, vendedor y almacenero.' },
+  { t: 'Multi-Tienda', d: 'Gestiona varias sucursales desde un solo panel.' },
+];
+const services = [
+  { t: 'Sistemas de Gestión', d: 'Plataformas web completas para inventario, ventas y facturación, adaptadas a la regulación peruana.', tags: ['Flutter Web', 'Supabase', 'SaaS'] },
+  { t: 'Desarrollo Web a Medida', d: 'Desde landing pages hasta aplicaciones web progresivas con funcionalidad avanzada.', tags: ['Astro', 'Tailwind', 'SEO'] },
+  { t: 'APIs y Backend', d: 'APIs REST, integraciones externas, bases de datos y funciones serverless.', tags: ['PostgreSQL', 'Edge Functions', 'REST'] },
+];
+const stack = [
+  { c: 'Frontend', items: ['Flutter Web', 'Dart', 'Astro', 'Tailwind'] },
+  { c: 'Backend', items: ['Supabase', 'PostgreSQL', 'Edge Functions', 'REST APIs'] },
+  { c: 'Tooling', items: ['Git', 'Vercel', 'Figma'] },
+];
+const waPath = 'M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z';
+---
+<MockupLayout title="V3 · Aurora · CF-Tech">
+  <script is:inline>
+    (function () {
+      var KEY = 'v3-theme';
+      var valid = ['aurora-dark', 'aurora-light', 'emerald', 'sunset', 'ocean'];
+      var t = localStorage.getItem(KEY);
+      if (valid.indexOf(t) === -1) t = 'aurora-dark';
+      document.documentElement.setAttribute('data-theme', t); // aplica antes de pintar
+    })();
+  </script>
+
+  <style is:global>
+    :root, html[data-theme='aurora-dark'] {
+      --bg:#07070c; --text:#cbd5e1; --text-strong:#fff; --text-muted:#94a3b8;
+      --surface:rgba(255,255,255,.03); --surface-h:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.10); --border-h:rgba(34,211,238,.35);
+      --accent:#67e8f9;
+      --grad:linear-gradient(90deg,#67e8f9,#c4b5fd,#f9a8d4);
+      --grad-btn:linear-gradient(90deg,#67e8f9,#c4b5fd);
+      --on-accent:#06060a; --solid-bg:#fff; --solid-text:#000;
+      --glow1:rgba(34,211,238,.20); --glow2:rgba(139,92,246,.20); --glow3:rgba(236,72,153,.14);
+      --grid-line:rgba(255,255,255,.03); --nav-bg:rgba(0,0,0,.40);
+      --chip-text:#a5f3fc; --icon-tint:linear-gradient(135deg,rgba(34,211,238,.2),rgba(139,92,246,.2));
+    }
+    html[data-theme='aurora-light'] {
+      --bg:#f6f7fb; --text:#475569; --text-strong:#0f172a; --text-muted:#64748b;
+      --surface:rgba(255,255,255,.75); --surface-h:#ffffff;
+      --border:rgba(15,23,42,.08); --border-h:rgba(8,145,178,.35);
+      --accent:#0891b2;
+      --grad:linear-gradient(90deg,#0891b2,#7c3aed,#db2777);
+      --grad-btn:linear-gradient(90deg,#06b6d4,#8b5cf6);
+      --on-accent:#fff; --solid-bg:#0f172a; --solid-text:#fff;
+      --glow1:rgba(6,182,212,.18); --glow2:rgba(139,92,246,.16); --glow3:rgba(236,72,153,.12);
+      --grid-line:rgba(15,23,42,.04); --nav-bg:rgba(255,255,255,.65);
+      --chip-text:#0e7490; --icon-tint:linear-gradient(135deg,rgba(6,182,212,.15),rgba(139,92,246,.15));
+    }
+    html[data-theme='emerald'] {
+      --bg:#07070c; --text:#cbd5e1; --text-strong:#fff; --text-muted:#94a3b8;
+      --surface:rgba(255,255,255,.03); --surface-h:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.10); --border-h:rgba(52,211,153,.35);
+      --accent:#6ee7b7;
+      --grad:linear-gradient(90deg,#6ee7b7,#34d399,#10b981);
+      --grad-btn:linear-gradient(90deg,#6ee7b7,#34d399);
+      --on-accent:#04120c; --solid-bg:#fff; --solid-text:#000;
+      --glow1:rgba(16,185,129,.20); --glow2:rgba(52,211,153,.16); --glow3:rgba(5,150,105,.14);
+      --grid-line:rgba(255,255,255,.03); --nav-bg:rgba(0,0,0,.40);
+      --chip-text:#6ee7b7; --icon-tint:linear-gradient(135deg,rgba(16,185,129,.2),rgba(52,211,153,.2));
+    }
+    html[data-theme='sunset'] {
+      --bg:#0c0a0f; --text:#e7d9d0; --text-strong:#fff; --text-muted:#a89a90;
+      --surface:rgba(255,255,255,.03); --surface-h:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.10); --border-h:rgba(251,146,60,.35);
+      --accent:#fdba74;
+      --grad:linear-gradient(90deg,#fdba74,#fb7185,#fbbf24);
+      --grad-btn:linear-gradient(90deg,#fdba74,#fb7185);
+      --on-accent:#1a0f08; --solid-bg:#fff; --solid-text:#000;
+      --glow1:rgba(251,146,60,.20); --glow2:rgba(244,63,94,.18); --glow3:rgba(251,191,36,.14);
+      --grid-line:rgba(255,255,255,.03); --nav-bg:rgba(0,0,0,.40);
+      --chip-text:#fed7aa; --icon-tint:linear-gradient(135deg,rgba(251,146,60,.2),rgba(244,63,94,.2));
+    }
+    html[data-theme='ocean'] {
+      --bg:#07070c; --text:#cbd5e1; --text-strong:#fff; --text-muted:#94a3b8;
+      --surface:rgba(255,255,255,.03); --surface-h:rgba(255,255,255,.06);
+      --border:rgba(255,255,255,.10); --border-h:rgba(56,189,248,.35);
+      --accent:#7dd3fc;
+      --grad:linear-gradient(90deg,#7dd3fc,#38bdf8,#22d3ee);
+      --grad-btn:linear-gradient(90deg,#7dd3fc,#38bdf8);
+      --on-accent:#03080f; --solid-bg:#fff; --solid-text:#000;
+      --glow1:rgba(56,189,248,.20); --glow2:rgba(59,130,246,.18); --glow3:rgba(34,211,238,.14);
+      --grid-line:rgba(255,255,255,.03); --nav-bg:rgba(0,0,0,.40);
+      --chip-text:#bae6fd; --icon-tint:linear-gradient(135deg,rgba(56,189,248,.2),rgba(59,130,246,.2));
+    }
+
+    .page { background:var(--bg); color:var(--text); transition:background .4s ease, color .4s ease; }
+    .txt-strong { color:var(--text-strong); }
+    .txt-muted { color:var(--text-muted); }
+    .accent { color:var(--accent); }
+    .grad-text { background:var(--grad); -webkit-background-clip:text; background-clip:text; color:transparent; }
+    .grad-btn { background:var(--grad-btn); color:var(--on-accent); transition:opacity .2s; }
+    .grad-btn:hover { opacity:.9; }
+    .solid-btn { background:var(--solid-bg); color:var(--solid-text); transition:opacity .2s; }
+    .solid-btn:hover { opacity:.88; }
+    .outline-btn { background:transparent; border:1px solid var(--border); color:var(--text-strong); transition:background .2s,border-color .2s; }
+    .outline-btn:hover { background:var(--surface); border-color:var(--border-h); }
+    .th-card { background:var(--surface); border:1px solid var(--border); transition:background .3s,border-color .3s,transform .3s; }
+    .th-card-h:hover { background:var(--surface-h); border-color:var(--border-h); }
+    .nav-panel { background:var(--nav-bg); border:1px solid var(--border); }
+    .menu-panel { background:var(--bg); border:1px solid var(--border); }
+    .chip { background:var(--surface); border:1px solid var(--border); color:var(--text-muted); }
+    .chip-accent { background:var(--surface); border:1px solid var(--border); color:var(--chip-text); }
+    .icon-box { background:var(--icon-tint); border:1px solid var(--border); }
+    .grad-fill { background:var(--grad-btn); }
+    .accent-dot { background:var(--accent); }
+    .glow1 { background:radial-gradient(circle,var(--glow1),transparent 60%); }
+    .glow2 { background:radial-gradient(circle,var(--glow2),transparent 60%); }
+    .glow3 { background:radial-gradient(circle,var(--glow3),transparent 60%); }
+    .grid-lines { background-image:linear-gradient(var(--grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--grid-line) 1px,transparent 1px); background-size:60px 60px; }
+  </style>
+
+  <div class="page min-h-screen relative overflow-hidden" style="font-family:'Sora',sans-serif">
+    <!-- Aurora bg -->
+    <div class="pointer-events-none fixed inset-0 -z-0">
+      <div class="glow1 absolute -top-48 left-1/4 w-[500px] md:w-[700px] h-[500px] md:h-[700px] rounded-full blur-[130px]"></div>
+      <div class="glow2 absolute top-1/3 right-0 w-[400px] md:w-[600px] h-[400px] md:h-[600px] rounded-full blur-[130px]"></div>
+      <div class="glow3 absolute bottom-0 left-0 w-[400px] md:w-[600px] h-[400px] md:h-[500px] rounded-full blur-[130px]"></div>
+      <div class="grid-lines absolute inset-0 opacity-[0.5]"></div>
+    </div>
+
+    <div class="relative z-10">
+      <!-- NAV -->
+      <nav class="sticky top-4 z-50 mx-auto max-w-5xl px-4">
+        <div class="nav-panel flex items-center justify-between px-4 sm:px-5 py-3 rounded-2xl backdrop-blur-xl">
+          <a href="#inicio" class="flex items-center gap-2 font-bold txt-strong">
+            <span class="grad-fill w-8 h-8 rounded-lg flex items-center justify-center text-xs text-black font-black">CF</span>
+            CF-Tech
+          </a>
+          <div class="hidden md:flex gap-1 text-sm">
+            {nav.map((n) => <a href={n.h} class="txt-muted hover:opacity-100 px-3 py-2 rounded-lg hover:bg-black/5 transition-colors" style="--tw-bg-opacity:1">{n.l}</a>)}
+          </div>
+          <div class="flex items-center gap-2">
+            <!-- Selector de tema -->
+            <div class="relative">
+              <button id="themeBtn" class="th-card th-card-h flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm" aria-label="Cambiar tema">
+                <span id="themeSwatch" class="w-4 h-4 rounded-full ring-1 ring-white/20"></span>
+                <svg class="w-3.5 h-3.5 txt-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </button>
+              <div id="themeMenu" class="menu-panel hidden absolute right-0 mt-2 w-52 p-2 rounded-xl backdrop-blur-xl shadow-2xl z-50">
+                <p class="txt-muted text-[11px] uppercase tracking-wider px-3 pt-1 pb-2">Tema</p>
+                {themes.map((th) => (
+                  <button data-theme-set={th.id} class="theme-opt th-card-h w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-sm txt-strong transition-colors">
+                    <span class="w-4 h-4 rounded-full ring-1 ring-white/20" style={`background:${th.sw}`}></span>
+                    {th.name}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <a href={waGeneral} target="_blank" rel="noopener" class="solid-btn hidden sm:inline-flex px-4 py-2 rounded-lg text-sm font-semibold">Hablemos</a>
+            <button id="menuBtn" class="md:hidden th-card p-2 rounded-lg txt-muted" aria-label="Menú">
+              <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+          </div>
+        </div>
+        <!-- Menú móvil -->
+        <div id="mobileMenu" class="menu-panel hidden md:hidden mt-2 p-2 rounded-2xl backdrop-blur-xl">
+          {nav.map((n) => <a href={n.h} class="txt-strong block px-4 py-3 rounded-xl th-card-h transition-colors">{n.l}</a>)}
+          <a href={waGeneral} target="_blank" rel="noopener" class="solid-btn block mt-1 px-4 py-3 rounded-xl text-center font-semibold">Hablemos por WhatsApp</a>
+        </div>
+      </nav>
+
+      <!-- HERO -->
+      <section id="inicio" class="max-w-5xl mx-auto px-6 pt-20 sm:pt-24 pb-24 text-center scroll-mt-24">
+        <div class="chip-accent inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-sm mb-8">
+          <span class="relative flex h-2 w-2"><span class="accent-dot animate-ping absolute h-full w-full rounded-full opacity-75"></span><span class="accent-dot relative h-2 w-2 rounded-full"></span></span>
+          Disponible para nuevos proyectos
+        </div>
+        <h1 class="txt-strong text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.08] sm:leading-[1.05] mb-6">
+          Software a medida<br class="hidden sm:block" />
+          <span class="grad-text"> que impulsa tu negocio</span>
+        </h1>
+        <p class="txt-muted text-base sm:text-xl max-w-2xl mx-auto mb-10">
+          Soy Cristian Fernández, desarrollador independiente en Perú. Construyo sistemas de gestión
+          y aplicaciones web con Flutter y Supabase, enfocados en resultados reales.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+          <a href={waGeneral} target="_blank" rel="noopener" class="grad-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d={waPath}/></svg>
+            Contactar por WhatsApp
+          </a>
+          <a href="#producto" class="outline-btn inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl font-semibold">Ver producto</a>
+        </div>
+        <div class="mt-14 flex flex-wrap items-center justify-center gap-2.5">
+          {['Flutter Web', 'Dart', 'Supabase', 'Astro', 'Tailwind', 'PostgreSQL'].map((t) => <span class="chip px-3 py-1.5 text-sm rounded-lg">{t}</span>)}
+        </div>
+      </section>
+
+      <!-- PRODUCTO -->
+      <section id="producto" class="max-w-6xl mx-auto px-6 py-20 sm:py-24 scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="accent text-sm font-semibold tracking-wider uppercase">Producto destacado</span>
+          <h2 class="txt-strong text-3xl sm:text-4xl font-bold mt-3">Sistema de gestión para negocios de medias</h2>
+          <p class="txt-muted text-lg mt-4">Plataforma SaaS completa: inventario, POS, facturación y más. Hecho con Flutter Web y Supabase.</p>
+        </div>
+        <div class="th-card rounded-3xl backdrop-blur p-8 grid grid-cols-1 sm:grid-cols-3 gap-6 mb-4">
+          {[['+40%', 'Velocidad de venta'], ['24/7', 'Disponibilidad'], ['0', 'Instalaciones']].map(([v, l]) => (
+            <div class="text-center"><div class="grad-text text-4xl font-bold">{v}</div><div class="txt-muted text-sm mt-1">{l}</div></div>
+          ))}
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.map((f) => (
+            <div class="th-card th-card-h rounded-3xl backdrop-blur p-6">
+              <div class="icon-box w-10 h-10 rounded-xl flex items-center justify-center mb-3"><span class="accent-dot w-2.5 h-2.5 rounded-full"></span></div>
+              <h4 class="txt-strong font-semibold">{f.t}</h4>
+              <p class="txt-muted text-sm mt-1">{f.d}</p>
+            </div>
+          ))}
+        </div>
+        <div class="text-center mt-10">
+          <a href={waProducto} target="_blank" rel="noopener" class="grad-btn inline-flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d={waPath}/></svg>
+            Solicitar información
+          </a>
+          <p class="txt-muted text-sm mt-3">Respuesta en menos de 24 horas</p>
+        </div>
+      </section>
+
+      <!-- SERVICIOS -->
+      <section id="servicios" class="max-w-6xl mx-auto px-6 py-20 sm:py-24 scroll-mt-24">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+          <span class="accent text-sm font-semibold tracking-wider uppercase">Servicios</span>
+          <h2 class="txt-strong text-3xl sm:text-4xl font-bold mt-3">Lo que puedo hacer por tu negocio</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {services.map((s) => (
+            <div class="th-card th-card-h relative rounded-3xl backdrop-blur p-8 hover:-translate-y-1 overflow-hidden group">
+              <div class="glow2 absolute -top-20 -right-20 w-40 h-40 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+              <div class="relative">
+                <div class="grad-fill w-12 h-12 rounded-2xl mb-5"></div>
+                <h3 class="txt-strong text-xl font-bold mb-2">{s.t}</h3>
+                <p class="txt-muted text-sm leading-relaxed mb-5">{s.d}</p>
+                <div class="flex flex-wrap gap-2">{s.tags.map((t) => <span class="chip-accent text-xs px-2.5 py-1 rounded-lg">{t}</span>)}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- SOBRE MÍ -->
+      <section id="sobre-mi" class="max-w-6xl mx-auto px-6 py-20 sm:py-24 grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-14 items-center scroll-mt-24">
+        <div>
+          <span class="accent text-sm font-semibold tracking-wider uppercase">Sobre mí</span>
+          <h2 class="txt-strong text-3xl sm:text-4xl font-bold mt-3 mb-6">Cristian Fernández</h2>
+          <div class="txt-muted space-y-4 leading-relaxed">
+            <p>Desarrollador de software independiente con base en Perú, especializado en sistemas de gestión y aplicaciones web con Flutter y Supabase.</p>
+            <p>Desarrollo y mantengo un SaaS de gestión de ventas para negocios de medias: inventario, POS, facturación electrónica y multi-tienda.</p>
+            <p>Trabajo como persona natural con RUC — soluciones directas y personalizadas, sin intermediarios.</p>
+          </div>
+        </div>
+        <div class="space-y-4">
+          {stack.map((g) => (
+            <div class="th-card rounded-2xl backdrop-blur p-5">
+              <h3 class="txt-strong font-semibold mb-3 flex items-center gap-2"><span class="accent-dot w-2 h-2 rounded-full"></span>{g.c}</h3>
+              <div class="flex flex-wrap gap-2">{g.items.map((t) => <span class="chip px-3 py-1.5 text-sm rounded-lg">{t}</span>)}</div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <!-- CONTACTO -->
+      <section id="contacto" class="max-w-5xl mx-auto px-6 py-20 sm:py-24 scroll-mt-24">
+        <div class="th-card relative rounded-[32px] backdrop-blur p-10 sm:p-16 text-center overflow-hidden">
+          <div class="glow2 absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 rounded-full blur-3xl"></div>
+          <div class="relative">
+            <span class="accent text-sm font-semibold tracking-wider uppercase">Contacto</span>
+            <h2 class="txt-strong text-3xl sm:text-4xl font-bold mt-3 mb-4">Hablemos de tu proyecto</h2>
+            <p class="txt-muted text-lg mb-8 max-w-xl mx-auto">Cuéntame qué necesitas y te respondo en menos de 24 horas. WhatsApp es el canal más rápido.</p>
+            <a href={waGeneral} target="_blank" rel="noopener" class="grad-btn inline-flex items-center gap-2 px-8 py-4 rounded-xl font-bold text-lg">
+              <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d={waPath}/></svg>
+              Escríbeme por WhatsApp
+            </a>
+            <p class="txt-muted text-sm mt-5">o al correo <a href={`mailto:${email}`} class="accent hover:underline">{email}</a></p>
+          </div>
+        </div>
+      </section>
+
+      <footer class="th-border border-t py-8" style="border-color:var(--border)">
+        <div class="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-sm txt-muted">
+          <div class="flex items-center gap-2 txt-strong font-bold">
+            <span class="grad-fill w-7 h-7 rounded-lg flex items-center justify-center text-[10px] text-black font-black">CF</span>
+            CF-Tech
+          </div>
+          <span>© 2026 CF-Tech · Cristian Fernández. Todos los derechos reservados.</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var KEY = 'v3-theme';
+      var sw = {
+        'aurora-dark': 'linear-gradient(90deg,#67e8f9,#c4b5fd,#f9a8d4)',
+        'aurora-light': 'linear-gradient(90deg,#06b6d4,#8b5cf6)',
+        'emerald': 'linear-gradient(90deg,#6ee7b7,#10b981)',
+        'sunset': 'linear-gradient(90deg,#fdba74,#fb7185)',
+        'ocean': 'linear-gradient(90deg,#7dd3fc,#22d3ee)',
+      };
+      function current() { return document.documentElement.getAttribute('data-theme') || 'aurora-dark'; }
+      function paintSwatch() { var s = document.getElementById('themeSwatch'); if (s) s.style.background = sw[current()]; }
+
+      function init() {
+        paintSwatch();
+        var btn = document.getElementById('themeBtn');
+        var menu = document.getElementById('themeMenu');
+        if (btn && menu) {
+          btn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('hidden'); });
+          document.addEventListener('click', function () { menu.classList.add('hidden'); });
+          menu.addEventListener('click', function (e) { e.stopPropagation(); });
+        }
+        document.querySelectorAll('[data-theme-set]').forEach(function (o) {
+          o.addEventListener('click', function () {
+            var id = o.getAttribute('data-theme-set');
+            document.documentElement.setAttribute('data-theme', id);
+            try { localStorage.setItem(KEY, id); } catch (e) {}
+            paintSwatch();
+            if (menu) menu.classList.add('hidden');
+          });
+        });
+        var mb = document.getElementById('menuBtn');
+        var mm = document.getElementById('mobileMenu');
+        if (mb && mm) {
+          mb.addEventListener('click', function () { mm.classList.toggle('hidden'); });
+          mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mm.classList.add('hidden'); }); });
+        }
+      }
+      if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+      else init();
+    })();
+  </script>
+</MockupLayout>

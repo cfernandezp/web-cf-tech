@@ -1,0 +1,49 @@
+---
+import MockupLayout from '../../layouts/MockupLayout.astro';
+
+const mockups = [
+  {
+    slug: 'v2', name: 'V2 — Luminous', accent: 'from-indigo-600 to-violet-500',
+    desc: 'Clara y minimalista. Blancos, mucho aire, acento índigo→violeta, tipografía Jakarta Sans. Estilo Linear / Vercel light.',
+  },
+  {
+    slug: 'v3', name: 'V3 — Aurora', accent: 'from-cyan-400 to-violet-500',
+    desc: 'Dark premium. Fondo casi negro, auroras de gradiente cyan→violeta→rosa, glassmorphism y glow. Estilo Framer / Vercel dark.',
+  },
+  {
+    slug: 'v4', name: 'V4 — Bold', accent: 'from-lime-400 to-lime-500',
+    desc: 'Brutalista-moderno. Fondo crema, negro alto contraste, acento lima eléctrico, tipografía display enorme y bordes marcados. Estilo agencia.',
+  },
+  {
+    slug: 'v5', name: 'V5 — Editorial', accent: 'from-orange-600 to-amber-500',
+    desc: 'Cálido y sofisticado. Fondo stone, tipografía serif Fraunces + sans, acento terracota/ámbar. Estilo revista / boutique.',
+  },
+];
+---
+<MockupLayout title="Mockups · CF-Tech">
+  <div class="min-h-screen bg-zinc-950 text-zinc-100" style="font-family:'Sora',sans-serif">
+    <div class="max-w-5xl mx-auto px-6 py-20">
+      <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Zona de diseño</span>
+      <h1 class="text-4xl sm:text-5xl font-bold mt-3 mb-4">Propuestas de <span class="bg-gradient-to-r from-emerald-400 to-cyan-400 bg-clip-text text-transparent">rediseño</span></h1>
+      <p class="text-zinc-400 text-lg max-w-2xl">
+        Cuatro direcciones visuales distintas con el mismo contenido. Ábrelas, compáralas
+        y dime cuál va (o qué mezclar). Ninguna afecta al sitio real hasta que la apruebes.
+      </p>
+
+      <div class="grid sm:grid-cols-2 gap-5 mt-12">
+        {mockups.map((m) => (
+          <a href={`/mockups/${m.slug}`} class="group rounded-2xl border border-zinc-800 bg-zinc-900/50 p-6 hover:border-zinc-600 transition-all">
+            <div class={`h-24 rounded-xl bg-gradient-to-br ${m.accent} mb-5 opacity-90 group-hover:opacity-100 transition-opacity`}></div>
+            <div class="flex items-center justify-between mb-2">
+              <h2 class="text-xl font-semibold">{m.name}</h2>
+              <span class="font-mono text-zinc-500 text-sm">{m.slug} →</span>
+            </div>
+            <p class="text-zinc-400 text-sm">{m.desc}</p>
+          </a>
+        ))}
+      </div>
+
+      <p class="text-zinc-600 text-sm mt-10">La propuesta anterior (v1) queda en <a href="/mockups/v1" class="underline hover:text-zinc-400">/mockups/v1</a> como referencia descartada.</p>
+    </div>
+  </div>
+</MockupLayout>

@@ -1,57 +1,27 @@
 ---
 const services = [
-  {
-    icon: 'M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z',
-    title: 'Sistemas de Gestion',
-    desc: 'Plataformas web completas para gestionar inventario, ventas, facturacion y operaciones de tu negocio. Adaptadas a las regulaciones peruanas.',
-    tags: ['Flutter Web', 'Supabase', 'SaaS'],
-  },
-  {
-    icon: 'M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9',
-    title: 'Desarrollo Web a Medida',
-    desc: 'Sitios web profesionales y aplicaciones web progresivas. Desde landing pages hasta plataformas complejas con funcionalidad avanzada.',
-    tags: ['Astro', 'Tailwind', 'SEO'],
-  },
-  {
-    icon: 'M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z',
-    title: 'APIs y Backend',
-    desc: 'Diseno e implementacion de APIs REST, integraciones con servicios externos, bases de datos y funciones serverless.',
-    tags: ['Supabase', 'PostgreSQL', 'Edge Functions'],
-  },
+  { t: 'Sistemas de Gestión', d: 'Plataformas web completas para gestionar inventario, ventas, facturación y operaciones de tu negocio. Adaptadas a las regulaciones peruanas.', tags: ['Flutter Web', 'Supabase', 'SaaS'] },
+  { t: 'Desarrollo Web a Medida', d: 'Sitios web profesionales y aplicaciones web progresivas. Desde landing pages hasta plataformas complejas con funcionalidad avanzada.', tags: ['Astro', 'Tailwind', 'SEO'] },
+  { t: 'APIs y Backend', d: 'Diseño e implementación de APIs REST, integraciones con servicios externos, bases de datos y funciones serverless.', tags: ['PostgreSQL', 'Edge Functions', 'REST'] },
 ];
 ---
 
-<section id="servicios" class="py-20 lg:py-28 bg-navy-600/30">
-  <div class="section-container">
-    <div class="text-center mb-16">
-      <span class="text-emerald-400 text-sm font-semibold tracking-wider uppercase">Servicios</span>
-      <h2 class="text-3xl sm:text-4xl font-bold text-white mt-3 mb-4">
-        Lo que puedo hacer por <span class="gradient-text">tu negocio</span>
-      </h2>
-      <p class="text-gray-400 max-w-2xl mx-auto text-lg">
-        Soluciones tecnologicas enfocadas en resultados reales para negocios en Peru y Latinoamerica.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      {services.map((s) => (
-        <div class="card flex flex-col h-full">
-          <div class="w-12 h-12 rounded-lg bg-emerald-500/10 flex items-center justify-center mb-4">
-            <svg class="w-6 h-6 text-emerald-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d={s.icon} />
-            </svg>
-          </div>
-          <h3 class="text-xl font-semibold text-white mb-2">{s.title}</h3>
-          <p class="text-gray-400 mb-4 flex-grow">{s.desc}</p>
-          <div class="flex flex-wrap gap-2">
-            {s.tags.map((tag) => (
-              <span class="text-xs px-2 py-1 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
-                {tag}
-              </span>
-            ))}
-          </div>
+<section id="servicios" class="max-w-6xl mx-auto px-6 py-20 sm:py-24 scroll-mt-24">
+  <div class="text-center max-w-2xl mx-auto mb-14">
+    <span class="accent text-sm font-semibold tracking-wider uppercase">Servicios</span>
+    <h2 class="txt-strong text-3xl sm:text-4xl font-bold mt-3">Lo que puedo hacer por tu negocio</h2>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+    {services.map((s) => (
+      <div class="th-card th-card-h relative rounded-3xl backdrop-blur p-8 hover:-translate-y-1 overflow-hidden group">
+        <div class="glow2 absolute -top-20 -right-20 w-40 h-40 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity"></div>
+        <div class="relative">
+          <div class="grad-fill w-12 h-12 rounded-2xl mb-5"></div>
+          <h3 class="txt-strong text-xl font-bold mb-2">{s.t}</h3>
+          <p class="txt-muted text-sm leading-relaxed mb-5">{s.d}</p>
+          <div class="flex flex-wrap gap-2">{s.tags.map((t) => <span class="chip-accent text-xs px-2.5 py-1 rounded-lg">{t}</span>)}</div>
         </div>
-      ))}
-    </div>
+      </div>
+    ))}
   </div>
 </section>

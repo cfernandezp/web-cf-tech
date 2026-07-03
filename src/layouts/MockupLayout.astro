@@ -1,0 +1,37 @@
+---
+// Layout aislado SOLO para mockups. No afecta al sitio real.
+interface Props {
+  title?: string;
+  dark?: boolean; // barra de mockup adaptada al fondo
+}
+const { title = 'Mockup | CF-Tech' } = Astro.props;
+import '../styles/global.css';
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- Tipografías disponibles para las propuestas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Sora:wght@300;400;500;600;700;800&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Geist:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen antialiased !bg-transparent">
+    <!-- Barra flotante: solo en /mockups -->
+    <div class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[100] flex items-center gap-3 px-4 py-2 rounded-full bg-black/85 backdrop-blur border border-white/15 shadow-2xl text-sm">
+      <span class="text-emerald-400 font-mono text-xs tracking-wider">MOCKUP</span>
+      <a href="/mockups" class="text-gray-300 hover:text-white transition-colors">← Todos</a>
+      <span class="w-px h-4 bg-white/20"></span>
+      <a href="/" class="text-gray-300 hover:text-white transition-colors">Sitio actual</a>
+    </div>
+    <slot />
+  </body>
+</html>

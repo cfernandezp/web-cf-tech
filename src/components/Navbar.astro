@@ -1,76 +1,105 @@
 ---
-const links = [
-  { href: '#inicio', label: 'Inicio' },
-  { href: '#producto', label: 'Producto' },
-  { href: '#servicios', label: 'Servicios' },
-  { href: '#sobre-mi', label: 'Sobre M\u00ed' },
-  { href: '#contacto', label: 'Contacto' },
+const waGeneral = 'https://wa.me/51939079213?text=Hola%2C%20me%20interesa%20saber%20m%C3%A1s%20sobre%20sus%20servicios';
+
+const nav = [
+  { l: 'Inicio', h: '#inicio' },
+  { l: 'Producto', h: '#producto' },
+  { l: 'Servicios', h: '#servicios' },
+  { l: 'Sobre mí', h: '#sobre-mi' },
+  { l: 'Contacto', h: '#contacto' },
+];
+const themes = [
+  { id: 'aurora-dark', name: 'Aurora', sw: 'linear-gradient(90deg,#67e8f9,#c4b5fd,#f9a8d4)' },
+  { id: 'aurora-light', name: 'Aurora claro', sw: 'linear-gradient(90deg,#06b6d4,#8b5cf6)' },
+  { id: 'emerald', name: 'Emerald', sw: 'linear-gradient(90deg,#6ee7b7,#10b981)' },
+  { id: 'sunset', name: 'Sunset', sw: 'linear-gradient(90deg,#fdba74,#fb7185)' },
+  { id: 'ocean', name: 'Ocean', sw: 'linear-gradient(90deg,#7dd3fc,#22d3ee)' },
 ];
 ---
 
-<nav class="fixed top-0 w-full z-50 bg-navy-500/80 backdrop-blur-md border-b border-navy-300/10 light:bg-white/80 light:border-gray-200">
-  <div class="section-container flex items-center justify-between h-16">
-    <a href="#inicio" class="flex items-center gap-2">
-      <img src="/logo.svg" alt="CF-Tech" class="h-9 w-9 rounded-lg" />
-      <span class="text-xl font-bold text-white">CF<span class="text-emerald-500">-Tech</span></span>
+<nav class="sticky top-4 z-50 mx-auto max-w-5xl px-4">
+  <div class="nav-panel flex items-center justify-between px-4 sm:px-5 py-3 rounded-2xl backdrop-blur-xl">
+    <a href="#inicio" class="flex items-center gap-2 font-bold txt-strong">
+      <span class="grad-fill w-8 h-8 rounded-lg flex items-center justify-center text-xs text-black font-black">CF</span>
+      CF-Tech
     </a>
 
-    <!-- Desktop menu -->
-    <div class="hidden md:flex items-center gap-8">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class="text-sm text-gray-400 hover:text-emerald-400 transition-colors duration-200"
-        >
-          {link.label}
-        </a>
-      ))}
-      <button
-        onclick="window.toggleTheme()"
-        class="p-2 rounded-lg hover:bg-navy-400/50 text-gray-400 hover:text-emerald-400 transition-colors"
-        aria-label="Cambiar tema"
-      >
-        <svg class="w-5 h-5 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-        </svg>
-        <svg class="w-5 h-5 hidden dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-        </svg>
+    <div class="hidden md:flex gap-1 text-sm">
+      {nav.map((n) => <a href={n.h} class="txt-muted hover:opacity-80 px-3 py-2 rounded-lg transition-opacity">{n.l}</a>)}
+    </div>
+
+    <div class="flex items-center gap-2">
+      <!-- Selector de tema -->
+      <div class="relative">
+        <button id="themeBtn" class="th-card th-card-h flex items-center gap-2 px-2.5 py-2 rounded-lg text-sm" aria-label="Cambiar tema">
+          <span id="themeSwatch" class="w-4 h-4 rounded-full ring-1 ring-black/10"></span>
+          <svg class="w-3.5 h-3.5 txt-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </button>
+        <div id="themeMenu" class="menu-panel hidden absolute right-0 mt-2 w-52 p-2 rounded-xl backdrop-blur-xl shadow-2xl z-50">
+          <p class="txt-muted text-[11px] uppercase tracking-wider px-3 pt-1 pb-2">Tema</p>
+          {themes.map((th) => (
+            <button data-theme-set={th.id} class="th-card-h w-full flex items-center gap-3 px-3 py-2 rounded-lg text-left text-sm txt-strong transition-colors">
+              <span class="w-4 h-4 rounded-full ring-1 ring-black/10" style={`background:${th.sw}`}></span>
+              {th.name}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <a href={waGeneral} target="_blank" rel="noopener" class="solid-btn hidden sm:inline-flex px-4 py-2 rounded-lg text-sm font-semibold">Hablemos</a>
+
+      <button id="menuBtn" class="md:hidden th-card p-2 rounded-lg txt-muted" aria-label="Menú">
+        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
     </div>
-
-    <!-- Mobile menu button -->
-    <button
-      id="mobile-menu-btn"
-      class="md:hidden p-2 text-gray-400 hover:text-emerald-400"
-      aria-label="Menu"
-    >
-      <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
-      </svg>
-    </button>
   </div>
 
-  <!-- Mobile menu -->
-  <div id="mobile-menu" class="hidden md:hidden bg-navy-500/95 backdrop-blur-md border-b border-navy-300/10">
-    <div class="section-container py-4 flex flex-col gap-4">
-      {links.map((link) => (
-        <a
-          href={link.href}
-          class="text-gray-400 hover:text-emerald-400 transition-colors"
-        >
-          {link.label}
-        </a>
-      ))}
-    </div>
+  <!-- Menú móvil -->
+  <div id="mobileMenu" class="menu-panel hidden md:hidden mt-2 p-2 rounded-2xl backdrop-blur-xl">
+    {nav.map((n) => <a href={n.h} class="txt-strong block px-4 py-3 rounded-xl th-card-h transition-colors">{n.l}</a>)}
+    <a href={waGeneral} target="_blank" rel="noopener" class="solid-btn block mt-1 px-4 py-3 rounded-xl text-center font-semibold">Hablemos por WhatsApp</a>
   </div>
 </nav>
 
-<script>
-  const btn = document.getElementById('mobile-menu-btn');
-  const menu = document.getElementById('mobile-menu');
-  btn?.addEventListener('click', () => menu?.classList.toggle('hidden'));
-  menu?.querySelectorAll('a').forEach((a) =>
-    a.addEventListener('click', () => menu?.classList.add('hidden'))
-  );
+<script is:inline>
+  (function () {
+    var KEY = 'cftech-theme';
+    var sw = {
+      'aurora-dark': 'linear-gradient(90deg,#67e8f9,#c4b5fd,#f9a8d4)',
+      'aurora-light': 'linear-gradient(90deg,#06b6d4,#8b5cf6)',
+      'emerald': 'linear-gradient(90deg,#6ee7b7,#10b981)',
+      'sunset': 'linear-gradient(90deg,#fdba74,#fb7185)',
+      'ocean': 'linear-gradient(90deg,#7dd3fc,#22d3ee)',
+    };
+    function current() { return document.documentElement.getAttribute('data-theme') || 'aurora-dark'; }
+    function paintSwatch() { var s = document.getElementById('themeSwatch'); if (s) s.style.background = sw[current()]; }
+
+    function init() {
+      paintSwatch();
+      var btn = document.getElementById('themeBtn');
+      var menu = document.getElementById('themeMenu');
+      if (btn && menu) {
+        btn.addEventListener('click', function (e) { e.stopPropagation(); menu.classList.toggle('hidden'); });
+        document.addEventListener('click', function () { menu.classList.add('hidden'); });
+        menu.addEventListener('click', function (e) { e.stopPropagation(); });
+      }
+      document.querySelectorAll('[data-theme-set]').forEach(function (o) {
+        o.addEventListener('click', function () {
+          var id = o.getAttribute('data-theme-set');
+          document.documentElement.setAttribute('data-theme', id);
+          try { localStorage.setItem(KEY, id); } catch (e) {}
+          paintSwatch();
+          if (menu) menu.classList.add('hidden');
+        });
+      });
+      var mb = document.getElementById('menuBtn');
+      var mm = document.getElementById('mobileMenu');
+      if (mb && mm) {
+        mb.addEventListener('click', function () { mm.classList.toggle('hidden'); });
+        mm.querySelectorAll('a').forEach(function (a) { a.addEventListener('click', function () { mm.classList.add('hidden'); }); });
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
 </script>
